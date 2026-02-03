@@ -1,0 +1,14 @@
+The objective of this level is to recover a plaintext password that was typed during a network login session, by analyzing captured network traffic.
+
+By using the command "ls" I found level02.pcap (.pcap file is a packet capture) it contains network traffic. 
+
+After that we transfer the file into our desktop using the command "scp -P 4242 level02@192.168.56.101:/home/user/level02/level02.pcap ." 
+
+In order to open it with the tool "tcpdump -nn -A -r level02.pcap | strings". we should first give it permissions "chmod u+r level02.pcap" 
+
+Example of a line provided "Password:  06:23:26.095329 IP 59.233.235.218.39247 > 59.233.235.223.12121: Flags [.], ack 228, win 115, options [nop,nop,TS val 18594183 ecr 46283874], length 0 E..4..@.@.J-;...;....O/Y...{...%...s....... ......<b"
+
+"length 1" means One character typed, "length 0" means ACK only (no data), "length > 1" = Server messages. from that we found that the password is "ft_wandr...NDRel.L0L" 
+
+The "." (dots) are representation of non printable data so if we change the data representation from ASCII to C Arrays we can see the ascii code, so we use the command "tcpdump -r level02.pcap -xx | grep "0x0040"" : 
+Example of line "0x0040:  4de2 7f" after that we switch the hex to ascii, and we found the password is "ft_waNDReL0L"

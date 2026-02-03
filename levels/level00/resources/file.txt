@@ -1,0 +1,7 @@
+Incorrect file ownership / permissions
+
+I used the command : "find / -user flag00 2>/dev/null" to identify files owned by flag00.
+
+I discovered the file "/usr/sbin/john" containing a secret that was improperly stored with incorrect ownership and permissions, allowing unintended read accessby non-privileged users.
+ 
+Inside the file, I found the string cdiiddwpgswtgt. Since it consisted only of lowercase alphabetic characters and appeared to be encoded rather than encrypted, I tested Caesar (ROT) shifts and recovered the flag nottoohardhere using ROT15.

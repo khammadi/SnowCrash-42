@@ -1,0 +1,13 @@
+cat /etc/passwd
+git clone https://github.com/openwall/john.git
+cd src
+./configure
+make -j$(nproc)
+echo "42hDRfypTqqnw" > file.txt
+../run/john file.txt
+
+su flag01:
+password : abcdefg
+
+getflag 
+result : token 

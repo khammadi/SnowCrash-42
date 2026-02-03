@@ -1,0 +1,9 @@
+ls -l
+cat token
+./level09 
+./level09 token 
+./level09 abhgt
+vim /tmp/script.py
+python /tmp/script.py `cat token`
+su flag09
+getflag
